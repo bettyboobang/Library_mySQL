@@ -13,11 +13,28 @@
 CREATE DATABASE /*!32312 IF NOT EXISTS*/ `Library` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 
 USE `Library`;
+DROP TABLE IF EXISTS `book`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `book` (
+  `book_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `release_date` date DEFAULT NULL,
+  `publisher` varchar(255) DEFAULT NULL,
+  `location` enum('STORAGE','HALL','ISSUED') NOT NULL DEFAULT 'STORAGE',
+  `production_year` year DEFAULT NULL,
+  `language` varchar(40) DEFAULT NULL,
+  `genre` smallint unsigned DEFAULT NULL,
+  PRIMARY KEY (`book_id`),
+  KEY `fk_book_genre` (`genre`),
+  CONSTRAINT `fk_book_genre` FOREIGN KEY (`genre`) REFERENCES `genre` (`genre_id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `genre`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `genre` (
-  `genre_id` smallint NOT NULL AUTO_INCREMENT,
+  `genre_id` smallint unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(50) NOT NULL,
   PRIMARY KEY (`genre_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
