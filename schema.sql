@@ -77,11 +77,10 @@ CREATE TABLE `book` (
 
 LOCK TABLES `book` WRITE;
 /*!40000 ALTER TABLE `book` DISABLE KEYS */;
-<<<<<<< HEAD
 INSERT INTO `book` VALUES (1,'Calculus',NULL,'KPI','HALL',1990,'Ukrainian',17),(3,'Book 01','1991-01-15','Press A','HALL',1991,'English',NULL),(4,'Book 02','1992-02-15','Press B','STORAGE',1992,'Ukrainian',NULL),(5,'Book 03','1993-03-15','Press C','ISSUED',1993,'Polish',NULL),(6,'Book 04','1994-04-15','Press D','HALL',1994,'English',NULL),(7,'Book 05','1995-05-15','Press E','STORAGE',1995,'Ukrainian',NULL),(8,'Book 06','1996-06-15','Press F','ISSUED',1996,'English',NULL),(9,'Book 07','1997-07-15','Press G','HALL',1997,'Polish',NULL),(10,'Book 08','1998-08-15','Press H','STORAGE',1998,'English',NULL),(11,'Book 09','1999-09-15','Press I','ISSUED',1999,'Ukrainian',NULL),(12,'Book 10','2000-10-15','Press J','HALL',2000,'English',NULL),(13,'Book 11','2001-01-10','Press K','STORAGE',2001,'Ukrainian',NULL),(14,'Book 12','2002-02-10','Press L','ISSUED',2002,'English',NULL),(15,'Book 13','2003-03-10','Press M','HALL',2003,'Polish',NULL),(16,'Book 14','2004-04-10','Press N','STORAGE',2004,'English',NULL),(17,'Book 15','2005-05-10','Press O','ISSUED',2005,'Ukrainian',NULL),(18,'Book 16','2006-06-10','Press P','HALL',2006,'English',NULL),(19,'Book 17','2007-07-10','Press Q','STORAGE',2007,'Polish',NULL),(20,'Book 18','2008-08-10','Press R','ISSUED',2008,'English',NULL),(21,'Book 19','2009-09-10','Press S','HALL',2009,'Ukrainian',NULL),(22,'Book 20','2010-10-10','Press T','STORAGE',2010,'English',NULL),(23,'Book 21','1991-11-01','Press U','ISSUED',1991,'English',NULL),(24,'Book 22','1992-12-01','Press V','HALL',1992,'Ukrainian',NULL),(25,'Book 23','1993-01-20','Press W','STORAGE',1993,'English',NULL),(26,'Book 24','1994-02-20','Press X','ISSUED',1994,'Polish',NULL),(27,'Book 25','1995-03-20','Press Y','HALL',1995,'English',NULL),(28,'Book 26','1996-04-20','Press Z','STORAGE',1996,'Ukrainian',NULL),(29,'Book 27','1997-05-20','Press AA','ISSUED',1997,'English',NULL),(30,'Book 28','1998-06-20','Press AB','HALL',1998,'Polish',NULL),(31,'Book 29','1999-07-20','Press AC','STORAGE',1999,'English',NULL),(32,'Book 30','2000-08-20','Press AD','ISSUED',2000,'Ukrainian',NULL);
-=======
+
 INSERT INTO `book` VALUES (1,'Calculus',NULL,'KPI','HALL',1990,'Ukrainian',17),(3,'Book 01','1991-01-15','Press A','HALL',1991,'English',1),(4,'Book 02','1992-02-15','Press B','STORAGE',1992,'Ukrainian',3),(5,'Book 03','1993-03-15','Press C','ISSUED',1993,'Polish',2),(6,'Book 04','1994-04-15','Press D','HALL',1994,'English',6),(7,'Book 05','1995-05-15','Press E','STORAGE',1995,'Ukrainian',20),(8,'Book 06','1996-06-15','Press F','ISSUED',1996,'English',24),(9,'Book 07','1997-07-15','Press G','HALL',1997,'Polish',4),(10,'Book 08','1998-08-15','Press H','STORAGE',1998,'English',8),(11,'Book 09','1999-09-15','Press I','ISSUED',1999,'Ukrainian',22),(12,'Book 10','2000-10-15','Press J','HALL',2000,'English',5),(13,'Book 11','2001-01-10','Press K','STORAGE',2001,'Ukrainian',3),(14,'Book 12','2002-02-10','Press L','ISSUED',2002,'English',4),(15,'Book 13','2003-03-10','Press M','HALL',2003,'Polish',21),(16,'Book 14','2004-04-10','Press N','STORAGE',2004,'English',6),(17,'Book 15','2005-05-10','Press O','ISSUED',2005,'Ukrainian',28),(18,'Book 16','2006-06-10','Press P','HALL',2006,'English',26),(19,'Book 17','2007-07-10','Press Q','STORAGE',2007,'Polish',12),(20,'Book 18','2008-08-10','Press R','ISSUED',2008,'English',4),(21,'Book 19','2009-09-10','Press S','HALL',2009,'Ukrainian',26),(22,'Book 20','2010-10-10','Press T','STORAGE',2010,'English',30),(23,'Book 21','1991-11-01','Press U','ISSUED',1991,'English',3),(24,'Book 22','1992-12-01','Press V','HALL',1992,'Ukrainian',7),(25,'Book 23','1993-01-20','Press W','STORAGE',1993,'English',27),(26,'Book 24','1994-02-20','Press X','ISSUED',1994,'Polish',5),(27,'Book 25','1995-03-20','Press Y','HALL',1995,'English',26),(28,'Book 26','1996-04-20','Press Z','STORAGE',1996,'Ukrainian',3),(29,'Book 27','1997-05-20','Press AA','ISSUED',1997,'English',8),(30,'Book 28','1998-06-20','Press AB','HALL',1998,'Polish',10),(31,'Book 29','1999-07-20','Press AC','STORAGE',1999,'English',1),(32,'Book 30','2000-08-20','Press AD','ISSUED',2000,'Ukrainian',22);
->>>>>>> parent of ef53151 (Added tables for application and delivery desk)
+
 /*!40000 ALTER TABLE `book` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
@@ -226,6 +225,22 @@ CREATE TABLE `ticket` (
 
 LOCK TABLES `ticket` WRITE;
 /*!40000 ALTER TABLE `ticket` DISABLE KEYS */;
+INSERT INTO `ticket` VALUES
+(101, 'Smith', '10 Oak Ave, Kyiv', '+380501112233', '1990-01-15', '2023-01-10'),
+(102, 'Johnson', '25 Pine St, Kyiv', '+380674445566', '1985-03-20', '2023-01-12'),
+(103, 'Williams', '5 Elm Rd, Kyiv', '+380937778899', '1992-07-01', '2023-01-15'),
+(104, 'Jones', '30 Maple Ln, Kyiv', '+380661234567', '1988-11-10', '2023-01-18'),
+(105, 'Brown', '1 Birch Pl, Kyiv', '+380979876543', '1995-04-05', '2023-01-20'),
+(106, 'Davis', '15 Cedar Blvd, Kyiv', '+380632345678', '1980-09-22', '2023-01-22'),
+(107, 'Miller', '8 Poplar Way, Kyiv', '+380958765432', '1993-02-28', '2023-01-25'),
+(108, 'Wilson', '2 Walnut Dr, Kyiv', '+380683456789', '1975-06-12', '2023-01-28'),
+(109, 'Moore', '50 Spruce Ct, Kyiv', '+380991122334', '1998-10-03', '2023-01-30'),
+(110, 'Taylor', '7 Willow Ave, Kyiv', '+380509988776', '1991-12-18', '2023-02-01'),
+(111, 'Anderson', '33 Elm St, Kyiv', '+380671231234', '1987-05-11', '2023-02-03'),
+(112, 'Thomas', '42 Pine Ave, Kyiv', '+380934564567', '1994-08-25', '2023-02-05'),
+(113, 'Jackson', '12 Oak Rd, Kyiv', '+380667897890', '1982-01-30', '2023-02-07'),
+(114, 'White', '18 Maple St, Kyiv', '+380971231234', '1979-07-07', '2023-02-09'),
+(115, 'Harris', '29 Cedar Ln, Kyiv', '+380634564567', '1996-03-14', '2023-02-11');
 /*!40000 ALTER TABLE `ticket` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -253,6 +268,32 @@ CREATE TABLE `application` (
 
 LOCK TABLES `application` WRITE;
 /*!40000 ALTER TABLE `application` DISABLE KEYS */;
+INSERT INTO `application` VALUES
+(101, '2025-09-25', 1),
+(102, '2025-09-05', 2),
+(103, '2025-10-07', 3),
+(104, '2025-08-08', 4),
+(105, '2025-07-29', 5),
+(106, '2025-07-10', 6),
+(107, '2025-09-01', 7),
+(108, '2025-10-04', 8),
+(109, '2025-08-24', 9),
+(110, '2025-07-19', 10),
+(101, '2025-09-15', 11),
+(102, '2025-10-06', 12),
+(103, '2025-09-01', 13),
+(104, '2025-10-18', 14),
+(105, '2025-10-06', 15),
+(106, '2025-07-30', 16),
+(107, '2025-08-21', 17),
+(108, '2025-10-02', 18),
+(109, '2025-09-23', 19),
+(110, '2025-08-24', 20),
+(111, '2025-07-01', 21),
+(112, '2025-08-22', 22),
+(113, '2025-09-03', 23),
+(114, '2025-10-04', 24),
+(115, '2025-10-05', 25);
 /*!40000 ALTER TABLE `application` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -281,9 +322,24 @@ CREATE TABLE `delivery_desk` (
 
 LOCK TABLES `delivery_desk` WRITE;
 /*!40000 ALTER TABLE `delivery_desk` DISABLE KEYS */;
+INSERT INTO `delivery_desk` VALUES
+(101, 32, '2025-09-25', '2026-03-25', '2025-12-28'),
+(102, 4, '2025-09-05', '2026-03-05', '2025-10-20'),
+(103, 1, '2025-10-07', '2026-04-07', '2025-10-30'),
+(104, 14, '2025-08-08', '2026-02-08', '2026-01-09'),
+(105, 10, '2025-07-29', '2026-01-29', '2025-10-01'),
+(106, 2, '2025-07-30', '2026-01-03', '2025-08-23'),
+(107, 8, '2025-08-21', '2026-02-21', '2025-08-30'),
+(108, 3, '2025-10-02', '2026-04-02', '2025-11-09'), 
+(109, 6, '2025-09-23', '2026-03-23', '2025-10-01'),
+(110, 5, '2025-08-24', '2026-02-24', '2026-02-24'),
+(111, 13, '2025-07-01', '2026-01-03', '2025-08-29'),
+(112, 5, '2025-08-22', '2026-02-22', '2026-01-31'),
+(113, 9, '2025-09-03', '2026-03-03', '2025-12-04'),
+(114, 7, '2025-10-04', '2026-04-04', '2025-11-09'),
+(115, 11, '2025-10-05', '2026-04-05', '2026-04-05')
 /*!40000 ALTER TABLE `delivery_desk` ENABLE KEYS */;
 UNLOCK TABLES;
-
 --
 -- Dumping events for database 'Library'
 --
@@ -301,5 +357,5 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-10-03 14:36:55
--- Dump completed on 2025-10-03 14:47:33
+-- Dump completed on 2025-10-05 18:39:55
+-- Dump completed on 2025-10-05 18:47:33
