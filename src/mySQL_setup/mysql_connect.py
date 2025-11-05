@@ -16,6 +16,9 @@ class MySQLHandler:
         self.root_path = root_path
         print("✅ Connected to MySQL!")
 
+    def __del__(self):
+        self.close()
+
     def restore_mysql_data(self) -> None:
         sql_path = self.root_path / "sql_dumps" / "schema.sql"
         with open(sql_path, "r", encoding="utf-8") as f:
