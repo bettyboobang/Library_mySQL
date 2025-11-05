@@ -1,26 +1,34 @@
+from pathlib import Path
 import json
 import mysql.connector
-from pathlib import Path
 
 
-def restore_mysql_data() -> None:
-    root_path = Path(__file__).resolve().parents[2]
-    config_path = root_path / "config.json"
+class MySQLHandler:
+    def __init__(self):
+        root_path = Path(__file__).resolve().parents[2]
+        config_path = root_path / "config.json"
 
-    with open(config_path, "r", encoding="utf-8") as f:
-        config = json.load(f)["mysql"]
+        with open(config_path, "r", encoding="utf-8") as f:
+            config = json.load(f)["mysql"]
 
-    conn = mysql.connector.connect(**config)
-    cursor = conn.cursor()
-    print("Connected to MySQL!")
+        self.conn = mysql.connector.connect(**config)
+        self.cursor = self.conn.cursor()
+        self.root_path = root_path
+        print("✅ Connected to MySQL!")
 
-    with open("schema.sql", "r", encoding="utf-8") as f:
-        sql_script = f.read()
+    def restore_mysql_data(self) -> None:
+        sql_path = self.root_path / "sql_dumps" / "schema.sql"
+        with open(sql_path, "r", encoding="utf-8") as f:
+            sql_script = f.read()
 
-    for statement in sql_script.split(';'):
-        if statement.strip():
-            cursor.execute(statement)
+        for statement in sql_script.split(';'):
+            if statement.strip():
+                self.cursor.execute(statement)
 
-    conn.commit()
-    cursor.close()
-    conn.close()
+        self.conn.commit()
+        print("✅ SQL script executed successfully.")
+
+    def close(self):
+        self.cursor.close()
+        self.conn.close()
+        print("🔒 Connection closed.")
