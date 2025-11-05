@@ -13,14 +13,26 @@ class MySQLHandler:
         with open(config_path, "r", encoding="utf-8") as f:
             config = json.load(f)["mysql"]
 
-        self.conn = mysql.connector.connect(**config)
-        self.cursor = self.conn.cursor()
+        self.conn = None
+        self.cursor = None
         self.root_path = root_path
-        print("✅ Connected to MySQL!")
 
     # дестрактор
     def __del__(self):
         self.close()
+
+    def connect(self):
+        root_path = Path(__file__).resolve().parents[2]
+        config_path = root_path / "config.json"
+
+        with open(config_path, "r", encoding="utf-8") as f:
+            config = json.load(f)["mysql"]
+
+        config = {k: str(v) for k, v in config.items()}
+        self.conn = mysql.connector.connect(**config)
+        self.cursor = self.conn.cursor()
+        self.root_path = root_path
+        print("✅ Connected to MySQL!")
 
     # відновлення даних використовуючи дамп
     def restore_mysql_data(self) -> None:

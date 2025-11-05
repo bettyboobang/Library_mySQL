@@ -1,9 +1,13 @@
 import customtkinter as ctk
 from src.general.myqsl_config_window import mySQL_config_window
+from src.mySQL_setup.mysql_connect import MySQLHandler
+from mysql.connector import errors
+
 
 class Menu(ctk.CTk):
-    def __init__(self):
+    def __init__(self, mysql_handler: MySQLHandler):
         super().__init__()
+        self.sql = mysql_handler
         self.title("Dashboard Example")
         self.geometry("800x500")
 
@@ -15,7 +19,11 @@ class Menu(ctk.CTk):
         top_bar = ctk.CTkFrame(self, fg_color="#2b2b2b", height=50)
         top_bar.grid(row=0, column=0, columnspan=2, sticky="nsew")
         top_bar.grid_columnconfigure(0, weight=1)
-        ctk.CTkButton(top_bar, text="MySQL Config", command=self.open_mySQL_config).pack(side="right", padx=10, pady=8)
+        ctk.CTkButton(top_bar, text="MySQL Config", command=self.open_mySQL_config, width=50).pack(side="right", padx=10, pady=8)
+        ctk.CTkButton(top_bar, text="Connect", command=self.connect_to_mySQL_server, width=50).pack(side="left", padx=10, pady=8)
+        ctk.CTkLabel(top_bar, text="Connection status: ", font=("Arial", 12)).pack(side="left")
+        self.connection_status_txt = ctk.CTkLabel(top_bar, text="Disconnected", font=("Arial", 12), text_color="red")
+        self.connection_status_txt.pack(side="left")
 
         # === LEFT SIDEBAR ===
         sidebar = ctk.CTkFrame(self, fg_color="#1f1f1f", width=160)
@@ -34,7 +42,6 @@ class Menu(ctk.CTk):
         self.current_screen = None
         self.show_screen(DashboardScreen)
 
-    # ------------------ Change main content ------------------
     def show_screen(self, screen_class):
         if self.current_screen is not None:
             self.current_screen.destroy()
@@ -42,12 +49,24 @@ class Menu(ctk.CTk):
         self.current_screen = screen_class(self.content)
         self.current_screen.pack(fill="both", expand=True)
 
-    # ------------------ Example config window ------------------
     def open_mySQL_config(self):
         mySQL_config_window(self)
 
+    def connect_to_mySQL_server(self):
+        try:
+            self.sql.connect()
+            self.connection_status_txt.configure(text=f"Connected", text_color="#008f00")
 
-# ------------------ Example Screens ------------------
+        except (errors.InterfaceError,
+                errors.DatabaseError,
+                errors.OperationalError,
+                errors.InternalError,
+                errors.ProgrammingError,
+                errors.PoolError,
+                errors.Error) as e:
+            self.connection_status_txt.configure(text=f"Connection status: {str(e)[14:-8]}", text_color="#ff0000")
+
+
 class DashboardScreen(ctk.CTkFrame):
     def __init__(self, master):
         super().__init__(master)
@@ -70,9 +89,3 @@ class AboutScreen(ctk.CTkFrame):
     def __init__(self, master):
         super().__init__(master)
         ctk.CTkLabel(self, text="About Screen", font=("Arial", 18)).pack(pady=50)
-
-
-# ------------------ Run ------------------
-if __name__ == "__main__":
-    app = Menu()
-    app.mainloop()

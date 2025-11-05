@@ -74,3 +74,4 @@ class mySQL_config_window(ctk.CTkToplevel):
         config["mysql"].update(data_dict)
         with open(config_path, "w", encoding="utf-8") as f:
             json.dump(config, f, ensure_ascii=False, indent=2)
+        self.destroy()
