@@ -7,7 +7,7 @@ def restore_mysql_data() -> None:
     root_path = Path(__file__).resolve().parents[2]
     config_path = root_path / "config.json"
 
-    with open("config.json") as f:
+    with open(config_path, "r", encoding="utf-8") as f:
         config = json.load(f)["mysql"]
 
     conn = mysql.connector.connect(**config)
