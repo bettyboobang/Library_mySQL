@@ -1,8 +1,8 @@
 {
   "mysql": {
-    "host": "localhost",
-    "user": "root",
-    "password": "your_password",
-    "database": "your_database"
+    "host": "1r2",
+    "user": "12r",
+    "password": "r21",
+    "database": "r1"
   }
 }
