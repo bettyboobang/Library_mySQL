@@ -32,6 +32,8 @@ class add_book_screen(ctk.CTkFrame):
         ctk.CTkLabel(left, text="Add a new book", font=("Arial", 18, "bold")).grid(row=row, column=0, columnspan=2, pady=(0, 12), sticky="w")
         row += 1
 
+        self.udc_e = self._labeled_entry(left, row, "UDC *")
+        row += 1
         self.name_e = self._labeled_entry(left, row, "Title *")
         row += 1
         self.release_e = self._labeled_entry(left, row, "Release date (YYYY-MM-DD)")
@@ -94,7 +96,7 @@ class add_book_screen(ctk.CTkFrame):
         self.status_lbl.configure(text=msg, text_color=color)
 
     def _clear(self):
-        for entry in (self.name_e, self.release_e, self.publisher_e, self.year_e, self.language_e, self.copies_e):
+        for entry in (self.udc_e, self.name_e, self.release_e, self.publisher_e, self.year_e, self.language_e, self.copies_e):
             entry.delete(0, "end")
 
         if getattr(self, "location_menu", None):
@@ -185,12 +187,13 @@ class add_book_screen(ctk.CTkFrame):
             # self.sql.conn.start_transaction()
 
             insert_book_sql = (
-                f"INSERT INTO book (name, release_date, publisher, location, production_year, language, {self.GENRE_COL_IN_BOOK}) "
-                f"VALUES (%s, %s, %s, %s, %s, %s, %s)"
+                f"INSERT INTO book (udc, name, release_date, publisher, location, production_year, language, {self.GENRE_COL_IN_BOOK}) "
+                f"VALUES (%s, %s, %s, %s, %s, %s, %s, %s)"
             )
             self.cur.execute(
                 insert_book_sql,
                 (
+                    data["udc"],
                     data["name"],
                     data["release_date"],
                     data["publisher"],
@@ -226,6 +229,7 @@ class add_book_screen(ctk.CTkFrame):
             self._set_status(f"❌ Save failed: {e}", "#ff4d4d")
 
     def _collect_and_validate(self) -> Optional[dict]:
+        udc = self.udc_e.get().strip()
         name = self.name_e.get().strip()
         rel_str = self.release_e.get().strip()
         publisher = self.publisher_e.get().strip() or None
@@ -235,6 +239,10 @@ class add_book_screen(ctk.CTkFrame):
         genre_name = self.genre_menu.get().strip()
         copies = int(self.copies_e.get().strip())
 
+
+        if not udc:
+            self._set_status("UDC is required.", "#ffb300")
+            return None
         if not name:
             self._set_status("Title is required.", "#ffb300")
             return None
@@ -269,6 +277,7 @@ class add_book_screen(ctk.CTkFrame):
             return None
 
         return {
+            "udc": udc,
             "name": name,
             "release_date": release_date,
             "publisher": publisher,
