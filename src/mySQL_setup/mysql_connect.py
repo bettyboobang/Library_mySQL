@@ -46,6 +46,7 @@ class MySQLHandler:
 
         self.conn.commit()
         print("✅ SQL script executed successfully.")
+        
 
     # закриття з'єднання з mySQL сервером
     def close(self):

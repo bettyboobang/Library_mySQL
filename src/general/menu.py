@@ -23,6 +23,9 @@ class Menu(ctk.CTk):
         ctk.CTkButton(top_bar, text="Connect", command=self.connect_to_mySQL_server, width=50).pack(side="left", padx=10, pady=8)
         ctk.CTkLabel(top_bar, text="Connection status: ", font=("Arial", 12)).pack(side="left")
         self.connection_status_txt = ctk.CTkLabel(top_bar, text="Disconnected", font=("Arial", 12), text_color="red")
+
+        if not self.connect_to_mySQL_server():
+            self.connection_status_txt.configure(text=f"Disconnected", text_color="#ff0000")
         self.connection_status_txt.pack(side="left")
 
         # === LEFT SIDEBAR ===
@@ -70,12 +73,13 @@ class Menu(ctk.CTk):
     def open_mySQL_config(self):
         mySQL_config_window(self)
 
-    def connect_to_mySQL_server(self):
+    def connect_to_mySQL_server(self) -> bool:
         try:
             self.sql.connect()
             self.connection_status_txt.configure(text=f"Connected", text_color="#008f00")
             cur = self.sql.cursor
             cur.execute("Use `Library`")
+            return True
 
         except (errors.InterfaceError,
                 errors.DatabaseError,
@@ -84,7 +88,8 @@ class Menu(ctk.CTk):
                 errors.ProgrammingError,
                 errors.PoolError,
                 errors.Error) as e:
-            self.connection_status_txt.configure(text=f"Connection status: {str(e)[14:-8]}", text_color="#ff0000")
+            self.connection_status_txt.configure(text=f"{str(e)[14:-8]}", text_color="#ff0000")
+            return False
 
 class AnalyticsScreen(ctk.CTkFrame):
     def __init__(self, master):
