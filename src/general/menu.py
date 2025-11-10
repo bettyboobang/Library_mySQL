@@ -2,7 +2,7 @@ import customtkinter as ctk
 from src.general.myqsl_config_window import mySQL_config_window
 from src.mySQL_setup.mysql_connect import MySQLHandler
 from mysql.connector import errors
-
+from src.book.add_book import add_book_screen
 
 class Menu(ctk.CTk):
     def __init__(self, mysql_handler: MySQLHandler):
@@ -31,22 +31,40 @@ class Menu(ctk.CTk):
         sidebar.grid_propagate(False)
 
         # Sidebar buttons
-        ctk.CTkButton(sidebar, text="Dashboard", command=lambda: self.show_screen(DashboardScreen)).pack(pady=10)
-        ctk.CTkButton(sidebar, text="Analytics", command=lambda: self.show_screen(AnalyticsScreen)).pack(pady=10)
-        ctk.CTkButton(sidebar, text="Settings", command=lambda: self.show_screen(SettingsScreen)).pack(pady=10)
-        ctk.CTkButton(sidebar, text="About", command=lambda: self.show_screen(AboutScreen)).pack(pady=10)
+        ctk.CTkButton(
+            sidebar,
+            text="Add book",
+            command=lambda: self.show_screen(lambda parent: add_book_screen(parent, self.sql))
+        ).pack(pady=10)
+
+        ctk.CTkButton(
+            sidebar,
+            text="Find book",
+            command=lambda: self.show_screen(lambda parent: AnalyticsScreen(parent))
+        ).pack(pady=10)
+
+        ctk.CTkButton(
+            sidebar,
+            text="Settings",
+            command=lambda: self.show_screen(lambda parent: SettingsScreen(parent))
+        ).pack(pady=10)
+
+        ctk.CTkButton(
+            sidebar,
+            text="About",
+            command=lambda: self.show_screen(lambda parent: AboutScreen(parent))
+        ).pack(pady=10)
 
         # === MAIN CONTENT AREA ===
         self.content = ctk.CTkFrame(self, fg_color="#242424")
         self.content.grid(row=1, column=1, sticky="nsew")
         self.current_screen = None
-        self.show_screen(DashboardScreen)
+        self.show_screen(lambda parent: add_book_screen(parent, self.sql))
 
-    def show_screen(self, screen_class):
+    def show_screen(self, factory):
         if self.current_screen is not None:
             self.current_screen.destroy()
-
-        self.current_screen = screen_class(self.content)
+        self.current_screen = factory(self.content)
         self.current_screen.pack(fill="both", expand=True)
 
     def open_mySQL_config(self):
@@ -56,6 +74,8 @@ class Menu(ctk.CTk):
         try:
             self.sql.connect()
             self.connection_status_txt.configure(text=f"Connected", text_color="#008f00")
+            cur = self.sql.cursor
+            cur.execute("Use `Library`")
 
         except (errors.InterfaceError,
                 errors.DatabaseError,
@@ -65,13 +85,6 @@ class Menu(ctk.CTk):
                 errors.PoolError,
                 errors.Error) as e:
             self.connection_status_txt.configure(text=f"Connection status: {str(e)[14:-8]}", text_color="#ff0000")
-
-
-class DashboardScreen(ctk.CTkFrame):
-    def __init__(self, master):
-        super().__init__(master)
-        ctk.CTkLabel(self, text="Dashboard Screen", font=("Arial", 18)).pack(pady=50)
-
 
 class AnalyticsScreen(ctk.CTkFrame):
     def __init__(self, master):

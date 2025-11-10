@@ -1,8 +1,8 @@
 {
   "mysql": {
-    "host": "DaniaLOX",
-    "user": "DaniaLOX",
-    "password": "DaniaLOX",
-    "database": "DaniaLOX"
+    "host": "localhost",
+    "user": "root",
+    "password": "NewStrongPass!2025",
+    "database": "Library"
   }
 }
