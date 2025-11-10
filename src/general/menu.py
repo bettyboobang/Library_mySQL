@@ -9,7 +9,7 @@ class Menu(ctk.CTk):
         super().__init__()
         self.sql = mysql_handler
         self.title("Dashboard Example")
-        self.geometry("800x500")
+        self.geometry("850x550")
 
         # Configure grid for layout: 3 rows (top bar + content), 2 columns (sidebar + main)
         self.grid_rowconfigure(1, weight=1)

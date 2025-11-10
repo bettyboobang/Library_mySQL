@@ -212,7 +212,7 @@ class add_book_screen(ctk.CTkFrame):
                 )
 
             if data["copies"]:
-                copies = int(data["copies"])  # ensure it's an int
+                copies = int(data["copies"])
                 self.cur.executemany(
                     "INSERT INTO inventory_number (book_id) VALUES (%s)",
                     [(book_id,)] * copies
