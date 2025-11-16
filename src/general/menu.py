@@ -3,6 +3,7 @@ from src.general.myqsl_config_window import mySQL_config_window
 from src.mySQL_setup.mysql_connect import MySQLHandler
 from mysql.connector import errors
 from src.book.add_book import add_book_screen
+from src.delivery_desk.add_delivery_desk import DeliveryDeskScreen
 
 class Menu(ctk.CTk):
     def __init__(self, mysql_handler: MySQLHandler):
@@ -56,6 +57,12 @@ class Menu(ctk.CTk):
             sidebar,
             text="About",
             command=lambda: self.show_screen(lambda parent: AboutScreen(parent))
+        ).pack(pady=10)
+
+        ctk.CTkButton(
+            sidebar,
+            text="Open delivery desk",
+            command=lambda: self.show_screen(lambda parent: DeliveryDeskScreen(parent, self.sql))
         ).pack(pady=10)
 
         # === MAIN CONTENT AREA ===
