@@ -1,17 +1,12 @@
 import customtkinter as ctk
 import json
 from pathlib import Path
-
-ctk.set_appearance_mode("system")
-ctk.set_default_color_theme("blue")
-
-
-def center_on_parent(win, parent, width=360, height=220):
-    """Center `win` over `parent`."""
-    parent.update_idletasks()
-    x = parent.winfo_rootx() + (parent.winfo_width() - width) // 2
-    y = parent.winfo_rooty() + (parent.winfo_height() - height) // 2
-    win.geometry(f"{width}x{height}+{x}+{y}")
+COLOR_BACKGROUND = "#1D2A1F"# фон вікна
+COLOR_TEXT_LIGHT = "#F0CBAD"#основний текст
+COLOR_TEXT_ACCENT = "#986770"#заголовки полів
+COLOR_WIDGET_BG = "#421220"#фон кнопок/полів
+COLOR_ACCENT_GREEN = "#324C47"#кнопка Submit
+COLOR_HOVER = "#906642"#для наведення
 
 
 class mySQL_config_window(ctk.CTkToplevel):
@@ -20,32 +15,61 @@ class mySQL_config_window(ctk.CTkToplevel):
         self.title("mySQL connect info")
         self.geometry("520x320")
         self.resizable(False, False)
-        # center_on_parent(self, master)
         self.transient(master)
+
+        self.configure(fg_color=COLOR_BACKGROUND)#Колір фону вікна
 
         self.grid_columnconfigure(1, weight=1)
 
-        # Your 4 fields (these become JSON keys)
         self.fields = ["host", "user", "password", "database"]
         self.entries = {}
 
-        ctk.CTkLabel(self, text="Enter values and press Submit").grid(
+        ctk.CTkLabel(#Заголовок
+            self,
+            text="Enter values and press Submit",
+            text_color=COLOR_TEXT_LIGHT
+        ).grid(
             row=0, column=0, columnspan=2, padx=16, pady=(16, 8)
         )
 
         for i, key in enumerate(self.fields, start=1):
-            ctk.CTkLabel(self, text=key.capitalize() + ":").grid(
+            ctk.CTkLabel(
+                self,
+                text=key.capitalize() + ":",
+                text_color=COLOR_TEXT_ACCENT
+            ).grid(
                 row=i, column=0, sticky="e", padx=(16, 8), pady=6
             )
-            e = ctk.CTkEntry(self, placeholder_text=f"Type {key}…")
+            e = ctk.CTkEntry( #Поля вводу
+                self,
+                placeholder_text=f"Type {key}…",
+                fg_color=COLOR_WIDGET_BG,  #Фон поля
+                border_color=COLOR_TEXT_ACCENT,  #Рамка
+                text_color=COLOR_TEXT_LIGHT  #Текст що вводиться
+            )
             e.grid(row=i, column=1, sticky="ew", padx=(0, 16), pady=6)
             self.entries[key] = e
 
-        btn_row = ctk.CTkFrame(self, fg_color="transparent")
+        btn_row = ctk.CTkFrame(self, fg_color="transparent")#Прозора рамка для кнопок
         btn_row.grid(row=len(self.fields) + 1, column=0, columnspan=2, pady=(8, 16))
 
-        ctk.CTkButton(btn_row, text="Submit", command=self.on_submit).pack(side="left", padx=6)
-        ctk.CTkButton(btn_row, text="Clear", command=self.on_clear).pack(side="left", padx=6)
+        ctk.CTkButton(#submit button
+            btn_row,
+            text="Submit",
+            command=self.on_submit,
+            fg_color=COLOR_ACCENT_GREEN,
+            hover_color=COLOR_HOVER,  #rолір наведення
+            text_color=COLOR_TEXT_LIGHT
+        ).pack(side="left", padx=6)
+
+        ctk.CTkButton(#clear button
+            btn_row,
+            text="Clear",
+            command=self.on_clear,
+            fg_color=COLOR_WIDGET_BG,
+            hover_color=COLOR_HOVER,
+            text_color=COLOR_TEXT_LIGHT
+        ).pack(side="left", padx=6)
 
         self.bind("<Return>", lambda _e: self.on_submit())
 
